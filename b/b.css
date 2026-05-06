@@ -1,0 +1,829 @@
+/* تطبيق الخط على كل العناصر ماعدا المودال وكل اللي جواه */
+*:not(.modal):not(.modal *) {
+    font-family: 'Cairo', sans-serif;
+}
+
+/* تحديد خط بديل للمودال (تقدر تخليه خط النظام العادي) */
+.modal, .modal * {
+    font-family: Arial, Helvetica, sans-serif; /* أو سيبه يورث خط المتصفح */
+}
+
+body{
+    background-color: rgb(152, 154, 156);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+.hero {
+    position: relative;
+    height: 80vh;
+    width: 100%;
+    background: url("/imgs/logoo.jpeg") center/cover no-repeat; /* إضافة no-repeat */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* درجة السواد دي كويسة */
+    z-index: 1;
+}
+
+.content {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+
+.content h1 {
+    font-size: 4rem; /* كبر الخط شوية عشان يبقى براند */
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+}
+
+.card {
+    position: relative;
+    width: 300px; /* العرض بتاعك */
+    height: 100%; /* الارتفاع هيتحدد حسب المحتوى */
+    background: #fff; /* خلفية الكارت بيضاء */
+    border-radius: 20px;
+    overflow: hidden; /* أهم سطر: عشان يقطع الشعاع اللي بيلف بره */
+    display: flex;
+    flex-direction: column;
+    padding: 10px; /* مسافة داخلية */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+/* الشعاع اللي بيلف */
+.card::before {
+    content: '';
+    position: absolute;
+    width: 250px; 
+    height: 300%; 
+    top: -100%; /* سنترته فوق وتحت */
+    left: 15%;
+    background: conic-gradient(transparent, transparent, transparent, #bdb54f); /* اللون الأخضر بتاعك */
+    animation: rotate 5s linear infinite;
+    z-index: 1; /* خليه تحت خالص */
+}
+
+/* الطبقة اللي بتعمل "الماسك" عشان تظهر البوردر بس */
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 4px; /* سمك البوردر (قلل الرقم عشان ترفعه) */
+    background: #fff; /* لازم نفس لون خلفية الكارت */
+    border-radius: 16px;
+    z-index: 2; /* فوق الشعاع وتحت الكلام */
+}
+
+/* تأكد إن كل محتوى الكارت فوق البوردر */
+.card-slider, .card-info, .view-details {
+    position: relative;
+    z-index: 10; /* عشان تظهر فوق البوردر والماسك */
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.card:hover { transform: translateY(-20px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* بيعمل ظل عشان يبان إنه طار فعلاً */ }
+
+.card-img img {
+    width: 100%;
+    aspect-ratio: 4 / 5; /* مناسب جداً لصور الملابس */
+    object-fit: cover;
+}
+
+.card-info { padding: 12px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; flex-direction: column; }
+
+.card-info h3 { font-size: 1.2rem; margin-top: 15px; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+
+.view-details {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* تنسيق الصورة عشان تلم نفسها */
+.modal-content img {
+    width: 71% !important;
+    max-height: 250px !important; /* ده اللي هيصغرها */
+    border-radius: 15px !important;
+    display: block !important;
+    margin: 0 auto 15px auto !important;
+}
+
+/* تنسيق النصوص */
+.modal-content h2 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #222;
+}
+
+.modal-content p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* منطقة الاختيارات */
+.selection-area {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    text-align: center !important;
+    width: 100% ;
+    margin-bottom: 20px;
+}
+
+.selection-item label {
+    display: block;
+    font-weight: 900;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.selection-item {
+    margin-bottom: 15px;
+    width: 100%;
+    max-width: 300px;
+    text-align: right;
+}
+
+/* تجميل الـ Select */
+.selection-item select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    font-size: 1rem;
+    outline: none;
+    cursor: pointer;
+    appearance: none; /* شيل السهم القديم */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 15px center; /* السهم على الشمال */
+    background-size: 18px;
+    margin: 6px 82px -12px 82px; /* عشان يبعد السهم عن النص */
+}
+
+.selection-item select:focus {
+    border-color: #25d366 !important; /* البوردر يقلب أخضر واتساب */
+    box-shadow: 0 0 8px rgba(37, 211, 102, 0.2) !important; /* ظل أخضر خفيف جداً */
+}
+/* زرار اطلب الآن الاحترافي */
+.order-btn {
+    width: 100%;
+    background-color: #25d366; /* لون الواتساب */
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: block;
+    text-align: center;
+    padding: 15px;
+}
+
+.order-btn:hover {
+    background-color: #128c7e;
+    transform: translateY(-2px);
+}
+
+
+.btn {
+    padding: 12px 30px;
+    background-color: #fff;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+    margin-bottom: -98px;
+}
+
+.btn:hover {
+    background-color: #000;
+    color: #fff;
+}
+
+/* تنسيق النافبار الأساسي */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1px 5%;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* حاوية اللوجو */
+.logo-container {
+    perspective: 1000px; /* بيدي عمق للدوران */
+}
+
+/* الكلمة اللي بتلف */
+.rotating-logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #a3a8a5; /* لون البراند بتاعك */
+    display: inline-block;
+    animation: floatLogo 4s ease-in-out infinite;
+    /* استدعاء الانيميشن: الاسم | الوقت | النوع | التكرار */
+}
+
+/* تعريف الانيميشن */
+@keyframes floatLogo {
+    0% {
+        transform: translateY(0); /* نقطة البداية */
+    }
+    50% {
+        transform: translateY(-8px); /* يطلع لفوق 8 بكسل */
+    }
+    100% {
+        transform: translateY(0); /* يرجع لنقطة البداية */
+    }
+}
+/* تنسيق اللينكات */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #25d366;
+}
+
+/* الألوان الأساسية (الوضع الصباحي) */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #222222;
+    --p-color: #666666; /* لون الـ p في الوضع العادي */
+    --navbar-bg: #ffffff;
+}
+
+
+/* الآن نستخدم المتغيرات في العناصر */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.5s, color 0.5s; /* حركة ناعمة جداً */
+}
+
+.navbar {
+    background-color: var(--navbar-bg);
+}
+
+.modal-content, .card {
+    color: var(--text-color);
+}
+
+p {
+    color: var(--p-color) !important;
+    transition: 0.5s;
+}
+
+
+#theme-btn {
+    background: var(--card-bg); /* بياخد لون الخلفية */
+    border: 2px solid #25d366; /* بوردر أخضر بسيط */
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+#theme-btn:hover {
+    transform: scale(1.1);
+    background-color: #25d366;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1); /* بوردر خفيف جداً بيبان في الضلمة */
+}
+/* الخلفية السوداء الشفافة اللي بتغطي الشاشة كلها */
+.modal {
+    display: none; 
+    position: fixed; /* عشان تثبت في الشاشة حتى لو عملت سكرول */
+    z-index: 9999; /* رقم عالي جداً عشان تضمن إنها فوق الـ Hero وكل حاجة */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* سواد أتقل شوية عشان يبرز المحتوى */
+    backdrop-filter: blur(8px); /* تأثير تغبيش احترافي للخلفية */
+    overflow-y: auto; /* عشان لو المودال طويلة في الموبايل تعرف تعمل سكرول جواها */
+}
+
+/* الكارت الأبيض اللي جواه تفاصيل المنتج */
+.modal-content {
+    background-color: #d1d1d1;
+    margin: 80px auto; /* مسافة من فوق وتوسطها بالعرض */
+    padding: 25px;
+    width: 90%;
+    max-width: 500px; /* عرض مناسب جداً للكروت */
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    align-items: center; /* بيوسط كل حاجة أفقياً */
+    text-align: center;  /* بيوسط النصوص نفسها */    
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.4s ease-in-out; /* انيميشن دخول شيك */
+}
+
+/* انيميشن بسيط لظهور المودال */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* زرار القفل (X) */
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    z-index: 10001;
+}
+
+
+.card-slider {
+    position: relative;
+    width: 100%;
+    height: 250px; /* نفس ارتفاع صورة الكارت */
+    overflow: hidden;
+    border-radius: 15px 15px 0 0;
+}
+
+.card-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-slide.active {
+    display: block;
+}
+
+/* تنسيق الأسهم داخل الكارت */
+/* تنسيق الأسهم داخل الكارت عشان تبان دايماً */
+.card-prev, .card-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8); /* خلفية بيضاء شفافة عشان تبان على أي صورة */
+    color: #333; /* لون السهم غامق */
+    border: none;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    border-radius: 50%; /* شكل دائري */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    z-index: 20; /* رقم عالي عشان يظهر فوق الصورة */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* ضل خفيف عشان يبرز */
+    transition: 0.3s;
+}
+
+/* أماكن الأسهم */
+.card-prev { left: 10px; }
+.card-next { right: 10px; }
+
+/* تأثير عند الوقوف بالماوس */
+.card-prev:hover, .card-next:hover {
+    background: #050505; /* يقلب أخضر (لون براندك) */
+    color: white;
+}
+
+.product-info .price {
+    font-size: 1.2rem;
+    color: #25d366;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.products-container {
+    display: grid;
+    /* ده السطر السحري: هيعمل أعمدة جنب بعضها بعرض لا يقل عن 280px */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px; /* المسافة بين الكروت */
+    padding: 20px;
+    justify-items: center; /* يسنتر الكروت في نص الصفحة */
+}
+
+.welcome-toast {
+    position: fixed;
+    top: -100px; 
+    left: 50%;
+    transform: translateX(-50%);
+    
+    /* 1. جعل الخلفية شفافة تماماً مع تأثير الزجاج */
+    background: rgba(255, 255, 255, 0.1); /* شفافية عالية جداً */
+    backdrop-filter: blur(15px); /* ده اللي بيعمل تأثير الضباب ورا الرسالة */
+    -webkit-backdrop-filter: blur(15px);
+    
+    /* 2. تحسين الخط ليكون واضحاً فوق أي محتوى */
+    color: #ffffff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 22px; /* تكبير بسيط للوضوح */
+    font-weight: 800; /* خط عريض جداً */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); /* ظل للكلام عشان يظهر لو الخلفية بيضاء */
+    
+    /* 3. تحديد الحدود عشان الرسالة متسيحش في الموقع */
+    padding: 20px 45px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* برواز زجاجي خفيف */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    
+    z-index: 10000;
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.welcome-toast.show {
+    top: 40px; 
+    opacity: 1;
+}
+
+.offer-badge {
+    position: absolute;
+    top: 14px;           /* المسافة من فوق */
+    right: 14px;         /* المسافة من اليمين */
+    background-color: red;
+    color: white;
+    padding: 5px 15px;   /* مساحة داخلية للكلمة */
+    border: 2px solid #fff; /* البوردر اللي طلبته */
+    border-radius: 5px;  /* عشان الحواف متكونش حادة قوي */
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 13;         /* عشان تضمن إنها فوق الصور */
+}
+
+/* تنسيق معلومات الكارت */
+.card-info h3 {
+    margin-bottom: 5px; /* قلل الرقم ده زي ما تحب عشان تقرب السعر */
+    font-size: 15px;
+    color: #333;
+}
+
+.card-info .price {
+    margin-top: 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #0051ff; /* أو اللون اللي تحبه للسعر */
+}
+
+.badge {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 55px; /* حجم كبير زي الموقع اللي عجبك */
+    font-weight: 900; /* أتقل درجة للخط عشان يبقى Bold جداً */
+    text-transform: uppercase; /* لو الكلام إنجليزي */
+    margin-bottom: 15px;
+    letter-spacing: -1px; /* بيخلي الحروف قريبة من بعض بيدي شكل احترافي */
+    background: none; /* شلنا الخلفية عشان يبقى زي الصورة */
+    text-shadow: 2px 4px 15px rgba(0, 0, 0, 0.4); 
+    
+    
+}
+
+/* التنسيق الخاص بالموبايل (شاشات أقل من 768px) */
+@media (max-width: 768px) {
+    .products-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* صف فيه عنصرين بالتساوي */
+        gap: 10px; /* مسافة بين الكروت */
+        padding: 10px;
+    }
+
+    .card {
+        width: 100%; /* الكرت ياخد مساحة العمود المخصص له */
+        margin-bottom: 15px;
+    }
+
+    /* تصغير صورة المنتج عشان تليق مع حجم الكرت الجديد */
+    .card img {
+        height: 150px; /* جرب الرقم ده وشوفه مناسب ولا لأ */
+        object-fit: cover;
+        width: 100%;
+        border-radius: 8px 8px 0 0 ;
+    }
+
+    /* تصغير الخطوط في الموبايل عشان متبقاش ضخمة */
+    .card-info h3 {
+        font-size: 14px;
+        margin: 5px 0;
+        font-size: 14px;
+        overflow: hidden;
+        white-space: nowrap;
+        padding: 0 5px;
+    }
+
+    .card-info .price {
+        font-size: 13px;
+    }
+
+   .card-slider {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    border-radius: 15px 15px 0 0;
+    }
+
+    .card-info{
+        flex-grow: 0;
+    }
+
+    .products-container {
+        align-items: start; /* بيمنع مط الكروت */
+        gap: 15px;
+    }
+    
+    .card {
+        height: auto;
+        margin-bottom: 10px;
+    }
+
+    .card {
+        height: auto !important; 
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .badge {
+        font-size: 32px !important; /* صغرنا الحجم للموبايل */
+        margin-bottom: 10px;
+        letter-spacing: 0;
+    }
+
+
+    .card-info h3, .card-name { 
+    white-space: normal !important; /* بيسمح للكلام ينزل سطر جديد */
+    overflow: visible !important; /* بيظهر الكلام المختفي */
+    height: auto !important; /* بيخلي الطول مرن حسب عدد الكلمات */
+    min-height: 45px; /* اختيار اختياري: عشان لو منتج اسمه قصير يحافظ على شكل الكروت جنب بعضها */
+    line-height: 1.4; /* بيدي مساحة مريحة بين السطور */
+    margin-bottom: 10px;
+    font-size: 16px; /* حجم مناسب للموبايل والديسكتوب */
+    }
+
+    .hero-content h1, 
+    .welcome-toast{ /* استعمل الكلاس اللي انت مسمي بيه الرسالة */
+        font-size: 18px !important; /* تصغير حجم الخط */
+        padding: 10px 15px !important; /* تصغير المسافات الداخلية */
+        width: 70%; /* عشان ما تخبطش في جوانب الشاشة */
+        margin: 0 auto; /* توسيط */
+    }
+
+    .hero-content p {
+        font-size: 14px !important; /* تصغير النص اللي تحت العنوان لو موجود */
+    }
+}
+
+
+@media (max-width: 768px) {
+    /* تصغير حجم المودل عشان مياكلش الشاشة كلها */
+    .modal-content {
+        width: 96% !important;
+        padding: 6px 4px !important;
+        border-radius: 15px;
+        max-height: 90vh; /* عشان لو الكلام كتير يقدر يعمل سكرول */
+        overflow-y: auto;
+    }
+
+    /* تظبيط العناوين والوصف */
+    .modal-content h2 {
+        font-size: 18px !important;
+        margin-bottom: 10px;
+    }
+
+    .modal-content p {
+        font-size: 14px !important;
+        line-height: 1.5;
+        color: #444;
+    }
+
+    /* تظبيط منطقة الاختيارات (اللون والمقاس) */
+    .selection-area {
+        gap: 15px !important; /* مسافة بين العناصر */
+        margin-top: 10px;
+    }
+
+    /* تظبيط القوائم المنسدلة (Select) */
+    .selection-area select {
+        width: 100% !important;
+        height: 45px;
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-size: 14px;
+        border: 1px solid #ddd;
+    }
+
+    /* تظبيط زرار "اطلب الآن" */
+    .modal-content button, .modal-content .btn-order {
+        width: 100% !important;
+        height: 50px;
+        font-size: 18px !important;
+        font-weight: bold;
+        border-radius: 10px;
+        margin-top: 15px;
+    }
+}
+
+.hero .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo {
+    display: inline-block;
+    cursor: pointer;
+    /* بننادي على أنيميشن الـ Bounce اللي عملناه تحت */
+    animation: gentleBounce 2s infinite ease-in-out;
+    transition: 0.3s ease;
+}
+
+/* لو وقفت بالماوس الحركة تقف عشان متبقاش مزعجة وهي بتدوس */
+.logo:hover {
+    animation-play-state: paused;
+    color: rgb(223, 202, 87); /* تقدر تشيل ده لو مش عاوزه يغير لونه */
+}
+
+/* تعريف حركة الطلوع والنزول */
+@keyframes gentleBounce {
+    0% {
+        transform: translateY(0); /* نقطة البداية */
+    }
+    50% {
+        transform: translateY(-8px); /* بتطلع لفوق 8 بكسل (تقدر تزيدها لو عاوز) */
+    }
+    100% {
+        transform: translateY(0); /* بترجع مكانها */
+    }
+}
+
+footer {
+    background-color: #f4f4f4; /* خلفية سوداء فخمة */
+    color: #fff;
+    padding: 30px 0;
+    text-align: center;
+    margin-top: 50px; /* مسافة بينه وبين آخر المنتجات */
+}
+
+.footer-content p {
+    margin: 10px 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.footer-content span {
+    font-weight: bold;
+    color: #969933; /* لون مميز لاسم البراند لو حبيت */
+}
+
+/* للموبايل */
+@media (max-width: 768px) {
+    .footer-content p {
+        font-size: 12px;
+        padding: 0 20px;
+    }
+}
+
+footer {
+    background-color: #f8f8f8; /* أو اللون اللي تحبه */
+    padding: 30px 0;
+    text-align: center;
+    border-top: 1px solid #ddd;
+}
+
+/* جعل كل النصوص بولد */
+footer p, footer span, footer strong, footer a {
+    font-weight: bold !important;
+    color: #0f0e0e;
+}
+
+.footer-links {
+    margin-bottom: 25px;
+}
+
+.brand-socials, .my-socials {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* مسافة بين الأيقونات */
+}
+
+.footer-icon {
+    width: 28px; /* حجم الأيقونات */
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.footer-icon:hover {
+    transform: scale(1.2); /* حركة تكبير لما تقف عليها */
+}
+
+/* تمييز اسمك */
+footer strong {
+    color: #000;
+    font-size: 1rem;
+}
+.social-icons .fa-whatsapp:hover { color: #25d366; }
+.social-icons .fa-tiktok:hover { color: #ff0050; }
+
+/* تعديل رفع جملة سعر الشحن اللي طلبتها */
+#shipping-display {
+    margin-top: -15px !important; /* رفع الجملة لفوق */
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+
+/* التحكم في حجم الصور */
+.footer-icon {
+    width: 30px;        /* كبر وصغر الحجم من هنا */
+    height: auto;
+    margin: 0 10px;     /* مسافة بين الأيقونات */
+    transition: 0.3s ease; /* عشان الحركة تبقى ناعمة */
+    vertical-align: middle;
+}
+
+/* تأثير عند الوقوف بالماوس (بديل للـ Bold) */
+.footer-icon:hover {
+    transform: scale(1.2); /* الصورة بتكبر شوية فتبان أوضح (تأثير البولد) */
+    filter: brightness(1.2); /* بتنور شوية */
+}
+
+/* لو عاوز تخلي الخط اللي جنبهم بولد */
+.footer-bottom p, .footer-links a {
+    font-weight: bold !important;
+}
+
+.c {
+    color:goldenrod
+}
+

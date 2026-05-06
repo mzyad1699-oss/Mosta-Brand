@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الطلب - MOSTA</title>
+    <link rel="stylesheet" href="b.css">
+    <link rel="stylesheet" href="in.css">
+</head>
+<body>
+    <div class="checkout-container">
+        <div class="checkout-card">
+            <h2>📦 بيانات الشحن</h2>
+            <p>برجاء كتابة البيانات بدقة لضمان وصول الطلب في أسرع وقت</p>
+            
+            <form id="orderForm">
+                <div class="input-group">
+                    <input type="text" id="userName" placeholder="" required>
+                    <label>الاسم بالكامل</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="tel" id="phone" placeholder="" required>
+                    <label>رقم الموبايل</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="tel" id="phone2" placeholder="">
+                    <label>رقم موبايل إضافي </label>
+                </div>
+
+                <div class="input-group select-group" >
+                    <select id="userGovernorate" required>
+                        <option value="" disabled selected hidden>اختر محافظتك</option>
+                        <option value="القاهرة " data-price="70">القاهرة </option>
+                        <option value="الجيزه" data-price="70">الجيزه</option>
+                        <option value="القليوبيه" data-price="75">القليوبيه</option>
+                        <option value="الغربيه" data-price="75">الغربيه</option>
+                        <option value="المنوفيه" data-price="75">المنوفيه</option>
+                        <option value="الدقهليه" data-price="75">الدقهليه</option>
+                        <option value="الشرقيه" data-price="75">الشرقيه</option>
+                        <option value="كفر الشيخ" data-price="75">كفر الشيخ</option>
+                        <option value="دمياط" data-price="75">دمياط</option>
+                        <option value="الإسماعيليه" data-price="75">الإسماعيليه</option>
+                        <option value="بورسعيد" data-price="75">بورسعيد</option>
+                        <option value="السويس" data-price="75">السويس</option>
+                        <option value="الفيوم" data-price="80">الفيوم</option>
+                        <option value="بني سويف" data-price="80">بني سويف</option>
+                        <option value="المنيا" data-price="80">المنيا</option>
+                        <option value="سوهاج" data-price="80">سوهاج</option>
+                        <option value="قنا" data-price="80">قنا</option>
+                        <option value="اسيوط" data-price="80">اسيوط</option>
+                        <option value="الاقصر" data-price="80">الاقصر</option>
+                        <option value="اسوان" data-price="80">اسوان</option>
+                        <option value="البحيره" data-price="80">البحيره</option>
+                        <option value="شرم الشيح" data-price="80">شرم الشيح</option>
+                        <option value="الغردقه" data-price="80">الغردقه</option>
+                        <option value="دهب" data-price="80">دهب</option>
+                        <option value="مطروح" data-price="80">مطروح</option>
+                        <option value="الساحل" data-price="80">الساحل</option>
+                        </select>
+                        <label>اختار محافظتك</label>
+                </div>
+
+                <div id="shipping-info" style="text-align: right; color: #ff4757; font-size: 14px; margin-top: -10px; margin-bottom: 10px; display: none;">
+                    سعر الشحن للمحافظة: <span id="shipping-cost">0</span> جنيه
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="userAddress" placeholder="" required></input>
+                    <label>العنوان بالتفصيل </label>
+                </div>
+
+                <button type="submit" class="confirm-btn">تأكيد الطلب الآن</button>
+            </form>
+        </div>
+    </div>
+<script src="in.js"></script>   
+</body>
+</html>

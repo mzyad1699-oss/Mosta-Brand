@@ -1,0 +1,151 @@
+body {
+    background-color: #f4f7f6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.checkout-container {
+    width: 90%;
+    max-width: 500px;
+    padding: 20px 0;
+}
+
+.checkout-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.checkout-card h2 {
+    text-align: center;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.checkout-card p {
+    text-align: center;
+    color: #777;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+
+/* الحاوية الأساسية */
+
+
+
+
+
+.confirm-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(45deg, #000, #333); /* تدريج أسود فخم */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* ظل تحت الزرار */
+}
+
+.confirm-btn:hover {
+    background: linear-gradient(45deg, #0051ff, #003bb3); /* يقلب أزرق لما تقرب منه */
+    transform: translateY(-3px); /* يترفع لفوق حركة خفيفة */
+    box-shadow: 0 6px 20px rgba(0, 81, 255, 0.3);
+}
+
+.confirm-btn:active {
+    transform: translateY(0); /* ينزل مكانه لما تدوس */
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+/* الخانات العادية (الاسم والعنوان) */
+.input-group input, 
+.input-group textarea,
+.input-group select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+    outline: none;
+    display: block;
+    box-sizing: border-box;
+}
+
+/* السهم يظهر فقط في المجموعة اللي واخدة class اسمه select-group */
+.select-group::after {
+    content: '\25BC';
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none; /* دي اللي بتخليك تعرف تضغط على السلكت من تحت السهم */
+    color: #999;
+    font-size: 12px;
+    z-index: 2;
+}
+
+/* تنسيق الـ Label الطاير (ثابت لكل الخانات) */
+.input-group label {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    padding: 0 5px;
+    color: #999;
+    transition: 0.3s;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* حركة الطيران */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group textarea:focus + label,
+.input-group textarea:not(:placeholder-shown) + label,
+.select-group select:focus + label,
+.select-group select:valid + label {
+    top: 0;
+    font-size: 12px;
+    color: #0051ff;
+    font-weight: bold;
+}
+
+.select-group select{
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+input:focus {
+    outline: none;
+}
+
+/* كلاس هيتضاف بالـ JS لو حبيت تطوره أكتر */
+.input-error {
+    border: 2px solid red !important;
+    animation: shake 0.2s ease-in-out 0s 2; /* هزة خفيفة للخانة */
+}
+
+@keyframes shake {
+    0% { margin-left: 0rem; }
+    25% { margin-left: 0.5rem; }
+    75% { margin-left: -0.5rem; }
+    100% { margin-left: 0rem; }
+}
